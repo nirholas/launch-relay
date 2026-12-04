@@ -133,7 +133,10 @@ export function createTelegramClient(opts) {
 		 * @returns {Promise<{approved: boolean, by: string, reason: string}>}
 		 */
 		async ask(text, { timeoutMs = 300_000 } = {}) {
-			const nonce = Math.random().toString(36).slice(2, 10);
+			// The nonce is what ties a tap to this prompt, so it comes from the
+			// CSPRNG: Math.random is predictable from a handful of its outputs.
+			// 16 bytes of hex keeps callback_data well under Telegram's 64 bytes.
+			const nonce = randomNonce();
 			const message = await call('sendMessage', {
 				chat_id: chatId,
 				text: truncate(text),
@@ -187,6 +190,11 @@ export function createTelegramClient(opts) {
 			}
 		},
 	};
+}
+
+function randomNonce() {
+	const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16));
+	return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 // Telegram rejects messages over 4096 characters, and a launch plan with many

@@ -116,6 +116,24 @@ describe('createTelegramClient', () => {
 		client.stop();
 	});
 
+	it('mints the approval nonce from a CSPRNG, never Math.random', async () => {
+		// The nonce is the only thing tying a tap to a live prompt. Math.random
+		// is predictable from a few outputs, so it must not be the source.
+		const random = vi.spyOn(Math, 'random');
+		try {
+			const { fetchImpl, sent } = fakeTelegram({ queue: [callback()] });
+			const client = createTelegramClient({ token: 't', chatId: '555', fetchImpl });
+			expect((await client.ask('launch?', { timeoutMs: 2_000 })).approved).toBe(true);
+			const [approve, reject] = sent[0].reply_markup.inline_keyboard[0].map((b) => b.callback_data);
+			expect(approve).toMatch(/^approve:[0-9a-f]{32}$/);
+			expect(reject).toBe(approve.replace('approve:', 'reject:'));
+			expect(new TextEncoder().encode(approve).length).toBeLessThanOrEqual(64);
+			expect(random).not.toHaveBeenCalled();
+		} finally {
+			random.mockRestore();
+		}
+	});
+
 	it('sends the prompt with both buttons', async () => {
 		const { fetchImpl, sent } = fakeTelegram({ queue: [callback()] });
 		const client = createTelegramClient({ token: 't', chatId: '555', fetchImpl });
