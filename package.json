@@ -88,7 +88,7 @@
 		"contracts:deploy": "node tools/deploy-protocol.mjs"
 	},
 	"dependencies": {
-		"viem": "^2.52.2"
+		"viem": "^2.58.10"
 	},
 	"optionalDependencies": {
 		"@solana/web3.js": "^3.0.2",
