@@ -30,7 +30,7 @@
 		"multi-wallet"
 	],
 	"engines": {
-		"node": ">=20"
+		"node": "^22.20.0 || >=24.5.0"
 	},
 	"bin": {
 		"launch-relay": "bin/launch-relay.js"
