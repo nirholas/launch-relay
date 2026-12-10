@@ -5,7 +5,7 @@ description: Use the launch-relay CLI to check wiring, backtest launch rules, li
 
 # launch-relay
 
-launch-relay (npm package `launch-relay`, Node 20+) launches coins on venues that Robinhood Chain runs (PAIR, Virtuals and other launchpads it discovers on chain) or in Uniswap V2/V3/V4 pools you open. Event sources such as pump.fun graduations can drive it through one rules, plan, confirm, execute pipeline.
+launch-relay (npm package `launch-relay`, Node `^22.20.0` or `>=24.5.0`) launches coins on venues that Robinhood Chain runs (PAIR, Virtuals and other launchpads it discovers on chain) or in Uniswap V2/V3/V4 pools you open. Event sources such as pump.fun graduations can drive it through one rules, plan, confirm, execute pipeline.
 
 ## Safety first
 

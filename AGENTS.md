@@ -4,7 +4,7 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-A coin bonds on pump.fun. Seconds later a paired token for it exists on PAIR.fund, deployed from a rotating wallet, priced against the Robinhood Stock Token that actually fits the coin, with a launch plan that a human approved from their phone. None of that is hardcoded: sources, launchpads, chains, rotation, filtering, naming, and pairing
+launch-relay is a Node.js CLI and SDK that launches coins on Robinhood Chain venues (PAIR, Virtuals, Pons and other launchpads discovered on chain) or in Uniswap V2, V3 and V4 pools you open, and can drive them from an event source such as pump.fun graduations. Dry run is the default; live mode needs `--live`, `LAUNCH_RELAY_ARMED=1` and a per-launch approval. It holds private keys, so never weaken a budget, rule or approval check.
 
 - Source: https://github.com/nirholas/launch-relay
 - Primary language: JavaScript
@@ -12,25 +12,20 @@ A coin bonds on pump.fun. Seconds later a paired token for it exists on PAIR.fun
 
 ## Repository layout
 
-- `bin/`
-- `config/`
-- `contracts/`
-- `deploy/`
-- `docs/`
-- `examples/`
-- `site/`
-- `src/`
-- `test/`
-- `tools/`
-- `README.md`
-- `LICENSE`
-- `CONTRIBUTING.md`
-- `package.json`
-- `Dockerfile`
+- `bin/launch-relay.js`: the CLI
+- `src/`: engine, rules, budget, approvals, `sources/`, `targets/`, `wallets/`, `chains/robinhood/` (venue catalog and pools)
+- `contracts/`: Solidity source and committed compiled artifacts
+- `site/`: static website built from the same code (`npm run site:build`)
+- `test/`: vitest suite
+- `tools/`: venue discovery, contract build and site scripts
+- `examples/`, `docs/`, `deploy/`, `plugins/launch-relay/` (Claude Code skill)
+- `index.d.ts`: public TypeScript declarations
 
 Tests live in `test/`. Add or update a test next to the code you change.
 
 ## Setup
+
+Node `^22.20.0 || >=24.5.0`.
 
 ```bash
 npm install
@@ -45,6 +40,7 @@ npm install
 | lint | `npm run lint` |
 | typecheck | `npm run typecheck` |
 | build image | `docker build .` |
+| site | `npm run site:build` then `npm run site:smoke` |
 
 Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
 

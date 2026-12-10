@@ -1,6 +1,6 @@
 # launch-relay
 
-> A coin bonds on pump.fun. Seconds later a paired token for it exists on PAIR.fund, deployed from a rotating wallet, priced against the Robinhood Stock Token that actually fits the coin, with a launch plan that a human approved from their phone. None of that is hardcoded: sources, launchpads, chains, rotation, filtering, naming, and pairing
+> Launch a coin on any Robinhood Chain venue or your own Uniswap pool, dry run by default, driven by rules and budget limits
 
 launch-relay is a proprietary, source-available repository by nirholas, part of the three.ws ecosystem.
 
@@ -15,6 +15,7 @@ launch-relay is a proprietary, source-available repository by nirholas, part of 
 - [The dashboard](https://github.com/nirholas/launch-relay/blob/HEAD/README.md#the-dashboard)
 - [Safety](https://github.com/nirholas/launch-relay/blob/HEAD/README.md#safety)
 - [How a launch is decided](https://github.com/nirholas/launch-relay/blob/HEAD/README.md#how-a-launch-is-decided)
+- [FAQ](https://github.com/nirholas/launch-relay/blob/HEAD/README.md#faq)
 - [AGENTS.md](https://github.com/nirholas/launch-relay/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/launch-relay/blob/HEAD/llms-full.txt): the README inlined
 

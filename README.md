@@ -1,9 +1,18 @@
-# launch-relay
+# launch-relay: launch a coin on any Robinhood Chain venue, dry run by default
+
+launch-relay is a Node.js CLI and SDK that launches coins on the launchpads Robinhood Chain runs (PAIR, Virtuals, Pons and others it discovers on chain) or in Uniswap V2, V3 and V4 pools you open yourself, and can drive them automatically from an event source such as pump.fun graduations on Solana.
 
 <!-- three.ws:badges -->
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/launch-relay?style=flat&logo=github)](https://github.com/nirholas/launch-relay/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/launch-relay?style=flat)](https://github.com/nirholas/launch-relay/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/launch-relay/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/launch-relay/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
+```bash
+npm install launch-relay
+export LAUNCH_RELAY_MNEMONIC="your twelve or twenty four words"
+npx launch-relay venues            # every launchpad discovered on chain
+npx launch-relay launch --venue virtuals --name "Loop Rat" --symbol LOOPRAT \
+  --image https://example.com/rat.png     # dry run: prices and simulates, signs nothing
+```
 
 **Launch a coin on anything Robinhood Chain runs.** Every launchpad on the
 chain, learned from the chain itself. Uniswap V2, V3 and V4 pools you open
@@ -57,6 +66,7 @@ full before anything is signed. See [Safety](#safety).
 - [SDK](#sdk)
 - [The ledger](#the-ledger)
 - [Development](#development)
+- [FAQ](#faq)
 
 ---
 
@@ -66,7 +76,7 @@ full before anything is signed. See [Safety](#safety).
 npm install launch-relay
 ```
 
-Node 20 or newer. `viem` is the only required dependency. `@solana/web3.js` and
+Node `^22.20.0` or `>=24.5.0` (the `engines` range in `package.json`). `viem` is the only required dependency. `@solana/web3.js` and
 `bs58` are optional and load only if you use a Solana wallet pool or the
 pump.fun launch target. TypeScript declarations ship in the package.
 
@@ -1199,6 +1209,35 @@ Nothing here is financial advice. Read the code before you arm it.
 
 Proprietary. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
+## FAQ
+
+### What is launch-relay?
+A Node.js CLI and SDK that launches coins on Robinhood Chain (chain id 4663). It can use a launchpad from its on-chain venue catalog, or open a Uniswap V2, V3 or V4 pool of your own, and it can run the same pipeline unattended off an event source such as pump.fun graduations.
+
+### Does it spend money by default?
+No. Every command is a dry run unless you pass `--live`. A dry run reads, applies your rules, simulates and prices the launch, and signs and uploads nothing. See [Safety](#safety).
+
+### How do I turn on live mode?
+Two things at once: `LAUNCH_RELAY_ARMED=1` in the environment, and an approval for each launch (a typed `yes`, a Telegram tap, or an explicit `--yes` bounded by the budget). A budget with hourly and daily caps, a per-launch spend cap, a wallet reserve and a `killSwitchFile` is enforced before signing.
+
+### Which launchpads and pools does it support?
+Whatever `npx launch-relay venues` lists. Each venue is marked `live` (a launch was executed against chain state and worked), `x` (tried and reverted, with the reason) or `--` (not driven, with the reason). For your own pools it supports Uniswap V2, V3 and V4, full range or single-sided.
+
+### Do I need pump.fun or Solana?
+No. The `launch` command and the SDK work by hand with no event source. `@solana/web3.js` and `bs58` are optional dependencies, used only for the `pumpfun-graduations` source with a Solana wallet pool or the pump.fun launch target.
+
+### How do I test my rules before funding a wallet?
+`npx launch-relay backtest --limit 500` replays real pump.fun graduations through the same rules, mapper, market selector and budget the live relay uses. Rules that cannot be tested on history, such as a market cap floor, are switched off and the report says so.
+
+### How are wallets handled?
+From one mnemonic (`LAUNCH_RELAY_MNEMONIC`, N derived accounts), a list of keys (`LAUNCH_RELAY_EVM_KEYS`) or a key file (`LAUNCH_RELAY_KEYFILE`). A rotation strategy picks the wallet for each launch, and a wallet whose balance cannot be read is skipped.
+
+### What license is it under?
+Proprietary. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The source is public to read, but no rights to use or copy it are granted without the owner's permission.
+
+### Can I use it from Claude Code?
+The repo ships a Claude Code plugin (`plugins/launch-relay`) with a `plan-token-launches` skill that checks wiring, backtests rules and prices a launch as a dry run. The skill tells the agent never to set `LAUNCH_RELAY_ARMED` or pass `--live` itself.
+
 ## Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=nirholas/launch-relay&type=Date)](https://www.star-history.com/#nirholas/launch-relay&Date)
@@ -1208,7 +1247,7 @@ Proprietary. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 If launch-relay saves you time, **[star it on GitHub](https://github.com/nirholas/launch-relay)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
 
-Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=launch-relay%3A%20A%20coin%20bonds%20on%20pump.fun&url=https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay) · [Share on Bluesky](https://bsky.app/intent/compose?text=launch-relay%3A%20A%20coin%20bonds%20on%20pump.fun%20https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay&t=launch-relay%3A%20A%20coin%20bonds%20on%20pump.fun) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay&title=launch-relay%3A%20A%20coin%20bonds%20on%20pump.fun)
+Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=launch-relay%3A%20launch%20a%20coin%20on%20any%20Robinhood%20Chain%20venue%2C%20dry%20run%20by%20default&url=https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay) · [Share on Bluesky](https://bsky.app/intent/compose?text=launch-relay%3A%20launch%20a%20coin%20on%20any%20Robinhood%20Chain%20venue%2C%20dry%20run%20by%20default%20https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay&t=launch-relay%3A%20launch%20a%20coin%20on%20any%20Robinhood%20Chain%20venue%2C%20dry%20run%20by%20default) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Flaunch-relay&title=launch-relay%3A%20launch%20a%20coin%20on%20any%20Robinhood%20Chain%20venue%2C%20dry%20run%20by%20default)
 
 ## Built for AI agents too
 

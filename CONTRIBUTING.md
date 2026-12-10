@@ -73,5 +73,5 @@ npm run rhc:verify        # address book against the live chain
 npm run build:contracts   # only after touching contracts/
 ```
 
-Node 20 or newer. `viem` is the only runtime dependency and it should stay that
+Node `^22.20.0` or `>=24.5.0`. `viem` is the only runtime dependency and it should stay that
 way; `solc` is a dev dependency used to rebuild the committed token artifact.
