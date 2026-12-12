@@ -5,7 +5,7 @@
 # image: it is what enforces the daily spend cap across restarts, so losing it
 # silently resets the caps.
 
-FROM node:22-alpine
+FROM node:25-alpine
 
 RUN addgroup -S relay && adduser -S relay -G relay
 
